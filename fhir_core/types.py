@@ -1065,7 +1065,13 @@ class Time:
                 # a leap second cannot be represented by time, keep the string
                 return leap_second
 
-        return validator(input_value)
+        validated_value = validator(input_value)
+
+        if validated_value.tzinfo is not None:
+            # a time zone SHALL NOT be present
+            raise ValueError("Time must not be timezone aware.")
+
+        return validated_value
 
 
 # **************************************

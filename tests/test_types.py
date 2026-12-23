@@ -536,6 +536,12 @@ def test_time_type_valid(
     }
 
 
+def test_time_type_timezone_invalid():
+    """A time zone SHALL NOT be present. See https://hl7.org/fhir/datatypes.html#time"""
+    with pytest.raises(ValidationError, match="Time must not be timezone aware"):
+        MySimpleTimeModel(time_value=time(12, 30, 15, tzinfo=timezone.utc))
+
+
 @pytest.mark.parametrize(
     ("model_class", "field_name", "leap_second_value"),
     [

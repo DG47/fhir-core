@@ -37,6 +37,10 @@ Fixes
   values. Pydantic read them as Unix timestamps, so ``20251001`` validated as
   ``1970-08-23T09:16:41Z`` and ``202510`` as ``1970-01-03T08:15:10Z``, while
   FHIR represents these values as strings nazrulworld/fhir.resources#192
+- Reject a ``datetime.time`` with a time zone for ``time`` values, which
+  SHALL NOT have one. ``time(9, 0, tzinfo=timezone(timedelta(hours=-5)))``
+  validated and was written as ``"09:00:00-05:00"``, which fails the ``time``
+  regex when the JSON or XML is read back.
 
 
 1.1.13 (2026-11-30)
